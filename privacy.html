@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitEra — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem;
+         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         color: #1c1c1e; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #0f0f14; } }
+  h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.25rem; }
+  .updated { color: #8e8e99; font-size: .9rem; margin-top: 0; }
+  .lede { font-size: 1.05rem; border-left: 3px solid #30d158; padding-left: 1rem; margin: 1.75rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #26262e33; vertical-align: top; }
+  code { font-size: .9em; }
+  a { color: #0a84ff; }
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid #26262e33;
+           color: #8e8e99; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<h1>FitEra Privacy Policy</h1>
+<p class="updated">Last updated: 11 August 2026</p>
+
+<p class="lede"><strong>FitEra has no servers, no accounts, and no analytics.</strong> Your health
+data is stored on your device and is never transmitted to us — because there is nowhere for it
+to be transmitted to. We cannot see your data, and we could not produce it if asked.</p>
+
+<h2>Who we are</h2>
+<p>FitEra is an iOS fitness and health-tracking app developed by an independent developer. Questions
+about this policy can be sent to <a href="mailto:edwardayala001@gmail.com">edwardayala001@gmail.com</a>.</p>
+
+<h2>What FitEra stores, and where</h2>
+<p>Everything FitEra records lives in a database and encrypted file store on your device, inside the
+app's own sandbox. This includes:</p>
+<ul>
+  <li>Metrics you log by hand, and metrics read from connected sources</li>
+  <li>Food entries, meals, and any photos you attach to them</li>
+  <li>Progress check-in photos</li>
+  <li>Goals, streaks, and the daily summaries derived from them</li>
+  <li>Connection state for the services you have linked</li>
+</ul>
+<p>Photos are stored with iOS file protection enabled and are readable only while your device is
+unlocked. Before a photo is saved, FitEra removes its embedded metadata — including GPS
+coordinates, timestamps, and device information — keeping only the orientation flag needed to
+display the image the right way up.</p>
+
+<h2>Health data</h2>
+<p>With your permission, FitEra reads health data from Apple Health and from Oura. This data is
+used only to display your own information back to you inside the app.</p>
+<p><strong>FitEra never uses health data for advertising, never sells it, and never shares it with
+third parties.</strong> It is not transmitted off your device except as described in the next
+section, and health data is never included in any network request FitEra makes.</p>
+<p>You choose which categories to share, and you can withdraw access at any time in the iOS
+Settings app or by disconnecting the source inside FitEra.</p>
+
+<h2>Every network connection FitEra makes</h2>
+<p>FitEra contacts exactly three services, and only these three. The app enforces this in code with
+a fixed list of permitted hosts; a request to any other address fails before it is sent.</p>
+
+<table>
+  <tr><th>Service</th><th>When</th><th>What is sent</th></tr>
+  <tr>
+    <td>USDA FoodData Central<br><code>api.nal.usda.gov</code></td>
+    <td>When you search for a food and no local match is found</td>
+    <td>The search term you typed. No identifier, no account, no health data.</td>
+  </tr>
+  <tr>
+    <td>Open Food Facts<br><code>world.openfoodfacts.org</code></td>
+    <td>When you search for a food or scan a barcode</td>
+    <td>The search term or barcode. No identifier, no account, no health data.</td>
+  </tr>
+  <tr>
+    <td>Oura<br><code>api.ouraring.com</code></td>
+    <td>Only if you connect an Oura account</td>
+    <td>Your Oura access token, to fetch <em>your own</em> data. The connection is directly
+        between your device and Oura.</td>
+  </tr>
+</table>
+
+<p>Food search terms are sent to look up nutrition information and are not linked to you, because
+FitEra has no account or identifier to link them to. These providers may keep their own request
+logs under their own privacy policies.</p>
+
+<h2>Connecting Oura</h2>
+<p>If you connect Oura, you sign in on Oura's own website. <strong>FitEra never sees your Oura
+password.</strong> Oura returns an access token, which is stored in your device's Keychain and is
+never written to the app's database, never included in an export, and never sent anywhere except
+to Oura.</p>
+<p>Disconnecting Oura deletes that token from your device. To revoke FitEra's access from Oura's
+side as well, remove the application from your Oura account settings.</p>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>No accounts, no sign-up, no email collection</li>
+  <li>No analytics, telemetry, crash reporting, or usage tracking</li>
+  <li>No advertising, no advertising identifiers, no third-party SDKs of any kind</li>
+  <li>No cloud sync, no backups to our infrastructure — we operate none</li>
+  <li>No selling, renting, or sharing of your data, because we never receive it</li>
+</ul>
+
+<h2>Your data is yours</h2>
+<p><strong>Export.</strong> FitEra can produce a complete export of your data as a file you keep.
+Credentials are deliberately excluded from it.</p>
+<p><strong>Deletion.</strong> "Erase all data" permanently removes your database, your photos, and
+any stored credentials from the device. Deleting the app removes everything as well. Neither
+action requires contacting us, and neither can be undone.</p>
+<p>Because your data never reaches us, requests to access, correct, or delete it are things you
+perform yourself in the app rather than by asking us.</p>
+
+<h2>Device backups</h2>
+<p>If you back up your iPhone to iCloud or a computer, that backup is made by iOS and may include
+FitEra's data. Those backups are governed by Apple's privacy policy, not this one. Stored
+credentials are marked so they are excluded from backups and do not transfer to another device.</p>
+
+<h2>Children</h2>
+<p>FitEra is not directed at children under 13, and we do not knowingly collect information from
+them. As described above, we do not collect information from anyone.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the date at the top of this page changes with it, and the previous
+version remains visible in this page's public revision history.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:edwardayala001@gmail.com">edwardayala001@gmail.com</a></p>
+
+<footer>
+  <a href="./">FitEra</a> · <a href="./terms.html">Terms of Service</a>
+</footer>
+
+</body>
+</html>
