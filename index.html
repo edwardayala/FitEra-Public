@@ -3,55 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FitEra</title>
+<title>FitEra — Your health data, on your phone</title>
+<meta name="description" content="FitEra brings Apple Health, Oura and Garmin together in one place — and tells you which device every number came from. No servers, no accounts, no analytics.">
 <style>
-  :root { color-scheme: light dark; }
-  body { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 5rem;
-         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-         color: #1c1c1e; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #0f0f14; } }
-  h1 { font-size: 2.4rem; margin-bottom: .5rem; letter-spacing: -.02em; }
-  .tagline { font-size: 1.15rem; color: #8e8e99; margin-top: 0; }
-  .lede { font-size: 1.05rem; border-left: 3px solid #30d158; padding-left: 1rem; margin: 2.25rem 0; }
-  ul { padding-left: 1.2rem; }
-  li { margin: .4rem 0; }
-  nav { margin-top: 3rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-  nav a { color: #0a84ff; text-decoration: none; font-weight: 600; }
-  nav a:hover { text-decoration: underline; }
-  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid #26262e33;
-           color: #8e8e99; font-size: .9rem; }
-  a { color: #0a84ff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    color-scheme: dark;
+    --surface: #0f0f14;
+    --elevated: #17171e;
+    --hairline: #26262e;
+    --text: #f5f5f7;
+    --muted: #8e8e99;
+    --watch: #ff375f;
+    --garmin: #0a84ff;
+    --oura: #bf5af2;
+    --phone: #30d158;
+    --manual: #ffd60a;
+    --move: #fa114f;
+    --exercise: #92e82a;
+    --stand: #00d9e8;
+  }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  a { color: var(--garmin); }
+
+  /* ---------- hero ---------- */
+  header { padding: 5rem 0 4rem; text-align: center; position: relative; overflow: hidden; }
+  header::before {
+    content: ""; position: absolute; inset: -50% 0 auto; height: 130%;
+    background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(191,90,242,.16), transparent 70%);
+    pointer-events: none;
+  }
+  .mark { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.75rem; }
+  .mark span { font-size: 1.05rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.08; letter-spacing: -.03em;
+    margin: 0 0 1.25rem; font-weight: 700;
+  }
+  h1 em { font-style: normal; color: var(--oura); }
+  .tagline { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 36rem; margin: 0 auto 2.5rem; }
+  .badge {
+    display: inline-block; padding: .4rem .95rem; border: 1px solid var(--hairline);
+    border-radius: 999px; font-size: .82rem; color: var(--muted); letter-spacing: .04em;
+  }
+
+  /* ---------- phone ---------- */
+  .phone {
+    width: 300px; margin: 3.5rem auto 0; border: 1px solid var(--hairline);
+    border-radius: 40px; padding: 12px; background: #08080c; position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+  .screen { background: var(--surface); border-radius: 29px; padding: 1.5rem 1.1rem; }
+  .notch { width: 96px; height: 5px; border-radius: 3px; background: var(--hairline); margin: 0 auto 1.1rem; }
+  .daylabel { font-size: .62rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .rings { display: flex; justify-content: center; margin: 1rem 0 1.25rem; }
+  .vitals { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .vcard { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 14px; padding: .7rem .75rem; }
+  .vcard .lbl { font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .vcard .val { font-size: 1.6rem; font-weight: 650; line-height: 1.15; margin-top: .1rem; }
+  .attr { display: flex; gap: .55rem; align-items: center; margin-top: .45rem;
+          font: 600 .6rem ui-monospace, Menlo, monospace; }
+  .attr span { display: inline-flex; align-items: center; gap: 2px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 5rem 0; border-top: 1px solid var(--hairline); }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: -.02em; margin: 0 0 .85rem; }
+  .sub { color: var(--muted); max-width: 40rem; margin: 0 0 2.75rem; font-size: 1.05rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
+  .card { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 16px; padding: 1.5rem; }
+  .card h3 { margin: .9rem 0 .5rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+  /* ---------- sources ---------- */
+  .sources { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1rem;
+    border: 1px solid var(--hairline); border-radius: 999px; background: var(--elevated);
+    font-size: .9rem; font-weight: 600;
+  }
+
+  /* ---------- privacy ---------- */
+  .privacy { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 20px; padding: 2.5rem; }
+  .privacy ul { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .85rem; }
+  .privacy li { padding-left: 1.75rem; position: relative; color: var(--muted); }
+  .privacy li::before { content: "—"; position: absolute; left: 0; color: var(--phone); font-weight: 700; }
+  .privacy li strong { color: var(--text); font-weight: 600; }
+
+  footer { border-top: 1px solid var(--hairline); padding: 2.5rem 0 4rem; color: var(--muted); font-size: .9rem; }
+  footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  footer nav a { font-weight: 600; text-decoration: none; }
+  footer nav a:hover { text-decoration: underline; }
+  .fine { font-size: .82rem; line-height: 1.6; }
 </style>
 </head>
 <body>
 
-<h1>FitEra</h1>
-<p class="tagline">A fitness tracker that keeps your data on your phone.</p>
+<header>
+  <div class="wrap">
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 19L12 4l8 15" stroke="var(--oura)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M8.4 15.5h7.2" stroke="var(--oura)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>FitEra</span>
+    </div>
 
-<p class="lede">FitEra has no servers, no accounts, and no analytics. Your health data is stored on
-your device and never sent to us — there is nowhere for it to go.</p>
+    <h1>Every number, and <em>where it came from</em>.</h1>
+    <p class="tagline">
+      FitEra pulls together Apple Health, Oura and Garmin — then tells you which device
+      measured each reading, and what happened when they disagreed.
+    </p>
+    <span class="badge">In development · iOS</span>
 
-<p>FitEra brings together the health data you already have. It reads from Apple Health and
-connects directly to Oura, shows you which device each number came from, and lets you log food,
-water, weight, and progress photos alongside it.</p>
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="daylabel">Tuesday, August 11</div>
 
-<ul>
-  <li>Readiness, sleep, and activity in one place, attributed to the device that measured them</li>
-  <li>Food logging with barcode scanning and nutrition lookup</li>
-  <li>Progress photos, encrypted on device with location metadata stripped</li>
-  <li>Goals, streaks, and trends over time</li>
-  <li>Full data export, and a real "erase everything" that leaves nothing behind</li>
-</ul>
+        <div class="rings">
+          <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Activity rings: move, exercise and stand">
+            <g fill="none" stroke-linecap="round" transform="rotate(-90 56 56)">
+              <circle cx="56" cy="56" r="46" stroke="var(--move)" stroke-opacity=".16" stroke-width="11"/>
+              <circle cx="56" cy="56" r="46" stroke="var(--move)" stroke-width="11"
+                      stroke-dasharray="289" stroke-dashoffset="72"/>
+              <circle cx="56" cy="56" r="33" stroke="var(--exercise)" stroke-opacity=".16" stroke-width="11"/>
+              <circle cx="56" cy="56" r="33" stroke="var(--exercise)" stroke-width="11"
+                      stroke-dasharray="207" stroke-dashoffset="41"/>
+              <circle cx="56" cy="56" r="20" stroke="var(--stand)" stroke-opacity=".16" stroke-width="11"/>
+              <circle cx="56" cy="56" r="20" stroke="var(--stand)" stroke-width="11"
+                      stroke-dasharray="126" stroke-dashoffset="19"/>
+            </g>
+          </svg>
+        </div>
 
-<p>This site exists to host FitEra's privacy policy and terms of service.</p>
+        <div class="vitals">
+          <div class="vcard">
+            <div class="lbl">Readiness</div>
+            <div class="val">82</div>
+            <div class="attr">
+              <span style="color:var(--oura)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>82
+              </span>
+              <span style="color:var(--watch)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>79
+              </span>
+            </div>
+          </div>
+          <div class="vcard">
+            <div class="lbl">Sleep</div>
+            <div class="val">7<span style="font-size:.9rem">h</span>42</div>
+            <div class="attr">
+              <span style="color:var(--oura)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>Oura
+              </span>
+            </div>
+          </div>
+          <div class="vcard">
+            <div class="lbl">Resting HR</div>
+            <div class="val">54</div>
+            <div class="attr">
+              <span style="color:var(--oura)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>Oura
+              </span>
+            </div>
+          </div>
+          <div class="vcard">
+            <div class="lbl">Weight</div>
+            <div class="val">182<span style="font-size:.9rem">lb</span></div>
+            <div class="attr">
+              <span style="color:var(--manual)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4.5 19.5l.9-3.6L15.6 5.7l2.7 2.7L8.1 18.6z"/></svg>You
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
-<nav>
-  <a href="./privacy.html">Privacy Policy</a>
-  <a href="./terms.html">Terms of Service</a>
-</nav>
+<section>
+  <div class="wrap">
+    <h2>Know your sources</h2>
+    <p class="sub">
+      Most trackers merge everything into one number and hope you don't ask. FitEra shows you
+      the device behind every reading — and when two devices disagree, it shows you both.
+    </p>
+
+    <div class="sources">
+      <span class="chip" style="color:var(--watch)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>
+        Apple Watch
+      </span>
+      <span class="chip" style="color:var(--garmin)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>
+        Garmin
+      </span>
+      <span class="chip" style="color:var(--oura)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>
+        Oura
+      </span>
+      <span class="chip" style="color:var(--phone)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.6 18.6h2.8"/></svg>
+        iPhone
+      </span>
+      <span class="chip" style="color:var(--manual)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 19.5l.9-3.6L15.6 5.7l2.7 2.7L8.1 18.6z"/><path d="M14.1 7.2l2.7 2.7"/></svg>
+        Logged by you
+      </span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">One place for the health data you already have, plus the things you'd rather not track in a separate app.</p>
+
+    <div class="grid">
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--oura)" stroke-width="1.7"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>
+        <h3>Oura, directly</h3>
+        <p>Connects straight to Oura for its own readiness and sleep scores — not the thinner copy that reaches Apple Health, and including the corrections Oura issues hours later.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--exercise)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+        <h3>Trends that hold up</h3>
+        <p>Charts that show real calendar gaps instead of quietly flattening them, so a week you missed looks like a week you missed.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--manual)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h9"/></svg>
+        <h3>Fast food logging</h3>
+        <p>Barcode scanning, nutrition lookup, and memory of what you actually eat — recents, favourites and repeat meals, so logging breakfast twice takes one tap.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--watch)" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6l1.4-2.4h4.2L15.5 6"/></svg>
+        <h3>Photos that stay private</h3>
+        <p>Meal and progress photos are encrypted on device, and their location and camera metadata are stripped before they're saved.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--stand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 17.3 6.7 20.2l1.1-6.1L3.4 9.9l6-.8z"/></svg>
+        <h3>Goals and streaks</h3>
+        <p>Set targets for anything you track. Streaks count the days you showed up, and a home-screen widget keeps today's progress one glance away.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--phone)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg>
+        <h3>Locked down</h3>
+        <p>Face ID keeps the app shut when your phone isn't. Export everything as a file you keep, or erase it all and leave nothing behind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="privacy">
+      <h2 style="margin-bottom:.5rem">Your data never leaves your phone</h2>
+      <p class="sub" style="margin-bottom:0">
+        Not as a promise about how we handle your data — as a fact about where it is.
+        FitEra has no backend to send it to.
+      </p>
+      <ul>
+        <li><strong>No servers.</strong> There is no FitEra cloud. We could not read your health data if we wanted to, or produce it if we were asked.</li>
+        <li><strong>No accounts.</strong> No sign-up, no email, no password. Open the app and use it.</li>
+        <li><strong>No analytics, ever.</strong> No telemetry, no crash reporting, no advertising SDKs, no third-party code watching what you do.</li>
+        <li><strong>Three connections, all listed.</strong> Nutrition lookups and Oura sync. The permitted addresses are fixed in code and tested — anything else fails before it's sent.</li>
+        <li><strong>Yours to take or destroy.</strong> Export the whole thing to a file, or erase every trace from the device. Neither needs our permission.</li>
+      </ul>
+      <p style="margin-top:1.75rem"><a href="./privacy.html">Read the full privacy policy →</a></p>
+    </div>
+  </div>
+</section>
 
 <footer>
-  Questions: <a href="mailto:edwardayala001@gmail.com">edwardayala001@gmail.com</a>
+  <div class="wrap">
+    <nav>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="mailto:edwardayala001@gmail.com">Contact</a>
+    </nav>
+    <p class="fine">
+      FitEra is in development and is not yet available on the App Store.<br>
+      Not a medical device. FitEra does not diagnose, treat, or give medical advice — see a
+      qualified professional for that.<br>
+      Not affiliated with, endorsed by, or sponsored by Apple, Oura, or Garmin. Those names
+      identify the source of data only.
+    </p>
+  </div>
 </footer>
 
 </body>
