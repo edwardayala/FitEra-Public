@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bodera — Your health data, on your phone</title>
-<meta name="description" content="Bodera brings Apple Health, Oura and Garmin together in one place — and tells you which device every number came from. No servers, no accounts, no analytics.">
+<title>Bodera — Your whole health. Only yours.</title>
+<meta name="description" content="Bodera brings Apple Health, Oura and Garmin together on your iPhone — and tells you which device every number came from. No servers, no accounts, no analytics.">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
     color-scheme: dark;
     --surface: #0f0f14;
     --elevated: #17171e;
+    --raised: #1d1d26;
     --hairline: #26262e;
     --text: #f5f5f7;
     --muted: #8e8e99;
+    --dim: #6a6a75;
     --watch: #ff375f;
     --garmin: #0a84ff;
     --oura: #bf5af2;
@@ -30,22 +32,28 @@
   }
   .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
   a { color: var(--garmin); }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: -.02em; margin: 0 0 .85rem; }
+  .sub { color: var(--muted); max-width: 42rem; margin: 0 0 2.75rem; font-size: 1.05rem; }
+  .kicker {
+    font: 700 .72rem/1 ui-monospace, Menlo, monospace; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--dim); margin: 0 0 1rem;
+  }
 
   /* ---------- hero ---------- */
-  header { padding: 5rem 0 4rem; text-align: center; position: relative; overflow: hidden; }
+  header { padding: 5rem 0 4.5rem; text-align: center; position: relative; overflow: hidden; }
   header::before {
     content: ""; position: absolute; inset: -50% 0 auto; height: 130%;
     background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(191,90,242,.16), transparent 70%);
     pointer-events: none;
   }
-  .mark { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.75rem; }
+  .mark { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 2rem; }
   .mark span { font-size: 1.05rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
   h1 {
-    font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.08; letter-spacing: -.03em;
-    margin: 0 0 1.25rem; font-weight: 700;
+    font-size: clamp(2.4rem, 6.8vw, 4.1rem); line-height: 1.06; letter-spacing: -.035em;
+    margin: 0 0 1.35rem; font-weight: 700;
   }
   h1 em { font-style: normal; color: var(--oura); }
-  .tagline { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 36rem; margin: 0 auto 2.5rem; }
+  .lede { font-size: clamp(1.05rem, 2.4vw, 1.28rem); color: var(--muted); max-width: 38rem; margin: 0 auto 2.5rem; }
   .badge {
     display: inline-block; padding: .4rem .95rem; border: 1px solid var(--hairline);
     border-radius: 999px; font-size: .82rem; color: var(--muted); letter-spacing: .04em;
@@ -53,26 +61,29 @@
 
   /* ---------- phone ---------- */
   .phone {
-    width: 300px; margin: 3.5rem auto 0; border: 1px solid var(--hairline);
-    border-radius: 40px; padding: 12px; background: #08080c; position: relative;
+    width: 310px; max-width: 100%; margin: 3.75rem auto 0; border: 1px solid var(--hairline);
+    border-radius: 42px; padding: 12px; background: #08080c; position: relative;
     box-shadow: 0 30px 80px rgba(0,0,0,.6);
   }
-  .screen { background: var(--surface); border-radius: 29px; padding: 1.5rem 1.1rem; }
-  .notch { width: 96px; height: 5px; border-radius: 3px; background: var(--hairline); margin: 0 auto 1.1rem; }
+  .screen { background: var(--surface); border-radius: 31px; padding: 1.4rem 1.05rem 1.2rem; }
+  .notch { width: 96px; height: 5px; border-radius: 3px; background: var(--hairline); margin: 0 auto 1rem; }
   .daylabel { font-size: .62rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
-  .rings { display: flex; justify-content: center; margin: 1rem 0 1.25rem; }
-  .vitals { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-  .vcard { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 14px; padding: .7rem .75rem; }
-  .vcard .lbl { font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .vcard .val { font-size: 1.6rem; font-weight: 650; line-height: 1.15; margin-top: .1rem; }
-  .attr { display: flex; gap: .55rem; align-items: center; margin-top: .45rem;
-          font: 600 .6rem ui-monospace, Menlo, monospace; }
+  .glance {
+    display: flex; justify-content: space-between; gap: .4rem; margin-top: .7rem;
+    font: 600 .58rem ui-monospace, Menlo, monospace; color: var(--dim);
+  }
+  .glance b { display: block; font: 700 .82rem/1.3 -apple-system, system-ui, sans-serif; color: var(--text); }
+  .rings { display: flex; justify-content: center; margin: .9rem 0 1.1rem; }
+  .vitals { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .vcard { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 14px; padding: .65rem .7rem; }
+  .vcard .lbl { font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .vcard .val { font-size: 1.55rem; font-weight: 650; line-height: 1.15; margin-top: .1rem; }
+  .attr { display: flex; gap: .5rem; align-items: center; margin-top: .4rem;
+          font: 600 .58rem ui-monospace, Menlo, monospace; }
   .attr span { display: inline-flex; align-items: center; gap: 2px; }
 
   /* ---------- sections ---------- */
   section { padding: 5rem 0; border-top: 1px solid var(--hairline); }
-  h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: -.02em; margin: 0 0 .85rem; }
-  .sub { color: var(--muted); max-width: 40rem; margin: 0 0 2.75rem; font-size: 1.05rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
   .card { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 16px; padding: 1.5rem; }
   .card h3 { margin: .9rem 0 .5rem; font-size: 1.05rem; }
@@ -86,6 +97,39 @@
     font-size: .9rem; font-weight: 600;
   }
 
+  /* ---------- split ---------- */
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 2.5rem; align-items: start; }
+
+  /* ---------- receipt (how it's computed) ---------- */
+  .receipt {
+    background: var(--elevated); border: 1px solid var(--hairline); border-radius: 16px;
+    padding: 1.4rem 1.5rem; font: .84rem/1.75 ui-monospace, Menlo, monospace;
+  }
+  .receipt .rhead {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: .8rem; margin-bottom: .8rem; border-bottom: 1px solid var(--hairline);
+  }
+  .receipt .rhead b { font-size: 1.6rem; font-weight: 700; }
+  .receipt .rrow { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+  /* The arithmetic must never break across lines — "85 × 40% = 34.0" split in
+     two reads as noise, and at narrow widths both columns would otherwise wrap
+     independently and interleave. */
+  .receipt .rrow i { font-style: normal; color: var(--text); white-space: nowrap; }
+  .receipt .rnote { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--hairline); color: var(--dim); font-size: .78rem; line-height: 1.6; }
+
+  /* ---------- signal list ---------- */
+  .signals { display: grid; gap: .55rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  /* Grid, not flex: the dot has to stay in a left gutter at every width. Under
+     flex-column stacking it centred itself above the label instead. */
+  .signals li {
+    display: grid; grid-template-columns: auto 11.5rem 1fr; gap: .85rem;
+    align-items: baseline; padding: .85rem 1.1rem;
+    background: var(--elevated); border: 1px solid var(--hairline); border-radius: 12px;
+  }
+  .signals b { font-weight: 600; }
+  .signals span { color: var(--muted); font-size: .93rem; }
+  .dot { width: .5rem; height: .5rem; border-radius: 50%; align-self: center; }
+
   /* ---------- privacy ---------- */
   .privacy { background: var(--elevated); border: 1px solid var(--hairline); border-radius: 20px; padding: 2.5rem; }
   .privacy ul { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .85rem; }
@@ -98,6 +142,21 @@
   footer nav a { font-weight: 600; text-decoration: none; }
   footer nav a:hover { text-decoration: underline; }
   .fine { font-size: .82rem; line-height: 1.6; }
+
+  @media (max-width: 34rem) {
+    section { padding: 3.5rem 0; }
+    /* Dot + label on the first row, description beneath and aligned to the
+       label rather than to the dot. */
+    .signals li { grid-template-columns: auto 1fr; gap: .3rem .7rem; }
+    /* :not(.dot) matters — the dot is itself a span, and without this it gets
+       pushed into column 2 alongside the description. */
+    .signals li > span:not(.dot) { grid-column: 2; }
+    .receipt { font-size: .78rem; padding: 1.2rem; }
+    /* Side-by-side label and value do not fit at this width; stack them so the
+       label reads as a heading and the arithmetic sits under it, indented. */
+    .receipt .rrow { flex-direction: column; gap: 0; margin-bottom: .55rem; }
+    .receipt .rrow i { padding-left: 1.1rem; }
+  }
 </style>
 </head>
 <body>
@@ -112,20 +171,26 @@
       <span>Bodera</span>
     </div>
 
-    <h1>Every number, and <em>where it came from</em>.</h1>
-    <p class="tagline">
-      Bodera pulls together Apple Health, Oura and Garmin — then tells you which device
-      measured each reading, and what happened when they disagreed.
+    <h1>Your whole health.<br><em>Only yours.</em></h1>
+    <p class="lede">
+      Apple Health, Oura and Garmin in one place — with the device behind every number
+      named, the scores shown as arithmetic you can check, and nothing leaving your phone.
     </p>
-    <span class="badge">In development · iOS</span>
+    <span class="badge">In development · iOS 17+</span>
 
     <div class="phone">
       <div class="screen">
         <div class="notch"></div>
-        <div class="daylabel">Tuesday, August 11</div>
+        <div class="daylabel">Thursday, August 14</div>
+
+        <div class="glance">
+          <div>STEPS<b>8,412</b></div>
+          <div>EATEN<b>1,840</b></div>
+          <div>WATER<b>1.8 L</b></div>
+        </div>
 
         <div class="rings">
-          <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Activity rings: move, exercise and stand">
+          <svg width="108" height="108" viewBox="0 0 112 112" aria-label="Activity rings: move, exercise and stand">
             <g fill="none" stroke-linecap="round" transform="rotate(-90 56 56)">
               <circle cx="56" cy="56" r="46" stroke="var(--move)" stroke-opacity=".16" stroke-width="11"/>
               <circle cx="56" cy="56" r="46" stroke="var(--move)" stroke-width="11"
@@ -146,37 +211,40 @@
             <div class="val">82</div>
             <div class="attr">
               <span style="color:var(--oura)">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>82
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>85
               </span>
               <span style="color:var(--watch)">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>79
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>79
               </span>
             </div>
           </div>
           <div class="vcard">
             <div class="lbl">Sleep</div>
-            <div class="val">7<span style="font-size:.9rem">h</span>42</div>
+            <div class="val">76</div>
             <div class="attr">
               <span style="color:var(--oura)">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>Oura
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>76
               </span>
             </div>
           </div>
           <div class="vcard">
-            <div class="lbl">Resting HR</div>
-            <div class="val">54</div>
+            <div class="lbl">Activity</div>
+            <div class="val">68</div>
             <div class="attr">
+              <span style="color:var(--watch)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>71
+              </span>
               <span style="color:var(--oura)">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>Oura
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>65
               </span>
             </div>
           </div>
           <div class="vcard">
-            <div class="lbl">Weight</div>
-            <div class="val">182<span style="font-size:.9rem">lb</span></div>
+            <div class="lbl">Heart</div>
+            <div class="val">89</div>
             <div class="attr">
-              <span style="color:var(--manual)">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4.5 19.5l.9-3.6L15.6 5.7l2.7 2.7L8.1 18.6z"/></svg>You
+              <span style="color:var(--oura)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>89
               </span>
             </div>
           </div>
@@ -188,31 +256,33 @@
 
 <section>
   <div class="wrap">
-    <h2>Know your sources</h2>
+    <p class="kicker">Attribution</p>
+    <h2>Know which device said what</h2>
     <p class="sub">
-      Most trackers merge everything into one number and hope you don't ask. Bodera shows you
-      the device behind every reading — and when two devices disagree, it shows you both.
+      Most apps merge every source into one number and hope you don't ask. Bodera keeps the
+      readings separate, names the device behind each one, and when two devices disagree about
+      the same night it shows you both figures rather than picking a winner quietly.
     </p>
 
     <div class="sources">
       <span class="chip" style="color:var(--watch)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>
         Apple Watch
       </span>
       <span class="chip" style="color:var(--garmin)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9.6 7l.5-3.4h3.8l.5 3.4M9.6 17l.5 3.4h3.8l.5-3.4"/></svg>
         Garmin
       </span>
       <span class="chip" style="color:var(--oura)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>
         Oura
       </span>
       <span class="chip" style="color:var(--phone)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.6 18.6h2.8"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.6 18.6h2.8"/></svg>
         iPhone
       </span>
       <span class="chip" style="color:var(--manual)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 19.5l.9-3.6L15.6 5.7l2.7 2.7L8.1 18.6z"/><path d="M14.1 7.2l2.7 2.7"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l.9-3.6L15.6 5.7l2.7 2.7L8.1 18.6z"/><path d="M14.1 7.2l2.7 2.7"/></svg>
         Logged by you
       </span>
     </div>
@@ -221,39 +291,98 @@
 
 <section>
   <div class="wrap">
-    <h2>What it does</h2>
-    <p class="sub">One place for the health data you already have, plus the things you'd rather not track in a separate app.</p>
+    <p class="kicker">Four scores</p>
+    <h2>Numbers that show their working</h2>
+
+    <div class="split">
+      <div>
+        <p class="sub" style="margin-bottom:1.5rem">
+          Readiness, Sleep, Activity and Heart, scored per device and then averaged with equal
+          weight — never a weighting you can't see. Open any score and the app prints the
+          components it actually used, with the arithmetic that produced the result.
+        </p>
+        <p class="sub" style="margin-bottom:0">
+          When a source publishes its own score, that number is shown as
+          <strong style="color:var(--text)">the vendor's</strong> and labelled as such. When
+          Bodera worked it out from the underlying metrics, it says so. The two are never
+          blended into one figure that pretends to be a single truth.
+        </p>
+      </div>
+
+      <div class="receipt" role="img" aria-label="Example Readiness breakdown totalling 82: last night's sleep score 85 at 40 percent contributes 34.0; HRV against the 14-day baseline 78 at 30 percent contributes 23.4; resting heart rate against the 14-day baseline 88 at 20 percent contributes 17.6; load balance against the 14-day baseline 70 at 10 percent contributes 7.0.">
+        <div class="rhead"><span style="color:var(--muted)">READINESS</span><b>82</b></div>
+        <div class="rrow"><span>last night's sleep score</span><i>85 × 40% = 34.0</i></div>
+        <div class="rrow"><span>HRV vs 14-day baseline</span><i>78 × 30% = 23.4</i></div>
+        <div class="rrow"><span>RHR vs 14-day baseline</span><i>88 × 20% = 17.6</i></div>
+        <div class="rrow"><span>load balance vs baseline</span><i>70 × 10% = 7.0</i></div>
+        <div class="rnote">
+          Weights renormalise when a component is missing, so a night without HRV
+          redistributes rather than silently scoring zero — and Readiness needs at least
+          two components before it will report at all.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Oura, in full</p>
+    <h2>Everything the ring measures — not just what fits through Health</h2>
+    <p class="sub">
+      Connecting Oura directly, rather than reading the thinner copy that reaches Apple Health,
+      brings across the readings Health has no field for. Bodera also picks up the corrections
+      Oura issues hours after a night, so a score that changes at noon changes here too.
+    </p>
+
+    <ul class="signals">
+      <li><span class="dot" style="background:var(--oura)"></span><b>Sleep staging</b><span>Deep, REM, light and awake through the night, drawn as a hypnogram from Oura's own five-minute staging.</span></li>
+      <li><span class="dot" style="background:var(--oura)"></span><b>Stress and recovery</b><span>How much of the day sat in each state, as durations rather than a single mood score.</span></li>
+      <li><span class="dot" style="background:var(--oura)"></span><b>Blood oxygen</b><span>Overnight SpO₂ and Oura's breathing disturbance index, shown as the numbers with no interpretation added.</span></li>
+      <li><span class="dot" style="background:var(--oura)"></span><b>Temperature deviation</b><span>How far last night sat from your own baseline — a difference, never a thermometer reading.</span></li>
+      <li><span class="dot" style="background:var(--oura)"></span><b>Cardiovascular age</b><span>Oura's own estimate about your body, reproduced and dated. Bodera neither computes nor interprets it.</span></li>
+      <li><span class="dot" style="background:var(--oura)"></span><b>Tags and notes</b><span>What you told the ring about a day, placed on the same timeline as everything else.</span></li>
+      <li><span class="dot" style="background:var(--oura)"></span><b>Training sessions</b><span>Workouts the ring recorded, alongside the ones your watch and phone saw.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The rest of it</p>
+    <h2>What no wearable can see</h2>
+    <p class="sub">Devices are good at counting. They are no help at all with what you ate, or what you look like in the mirror three months in.</p>
 
     <div class="grid">
       <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--oura)" stroke-width="1.7"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.6"/></svg>
-        <h3>Oura, directly</h3>
-        <p>Connects straight to Oura for its own readiness and sleep scores — not the thinner copy that reaches Apple Health, and including the corrections Oura issues hours later.</p>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--manual)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h9"/></svg>
+        <h3>Food, quickly</h3>
+        <p>Barcode scanning and nutrition lookup, plus memory of what you actually eat — recents, favourites and repeat meals, so logging the same breakfast twice takes one tap.</p>
       </div>
       <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--exercise)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
-        <h3>Trends that hold up</h3>
-        <p>Charts that show real calendar gaps instead of quietly flattening them, so a week you missed looks like a week you missed.</p>
-      </div>
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--manual)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h9"/></svg>
-        <h3>Fast food logging</h3>
-        <p>Barcode scanning, nutrition lookup, and memory of what you actually eat — recents, favourites and repeat meals, so logging breakfast twice takes one tap.</p>
-      </div>
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--watch)" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6l1.4-2.4h4.2L15.5 6"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--watch)" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6l1.4-2.4h4.2L15.5 6"/></svg>
         <h3>Photos that stay private</h3>
-        <p>Meal and progress photos are encrypted on device, and their location and camera metadata are stripped before they're saved.</p>
+        <p>Meal and progress photos are encrypted on device. Location, camera and timestamp metadata are stripped before the file is written, and the Photos library is never touched.</p>
       </div>
       <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--stand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 17.3 6.7 20.2l1.1-6.1L3.4 9.9l6-.8z"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--oura)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V7m0 0l5.5 4.5L15 5l5 4.5"/><circle cx="4" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <h3>Check-ins over time</h3>
+        <p>A regular ritual with weight and photos, an overlay that fades one month into another, and a journey view that marks where each photo sits along the line.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--exercise)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+        <h3>Trends that don't lie</h3>
+        <p>Charts leave real calendar gaps where the data is missing, so a week you skipped looks like a week you skipped rather than a flat line through it.</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--stand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 17.3 6.7 20.2l1.1-6.1L3.4 9.9l6-.8z"/></svg>
         <h3>Goals and streaks</h3>
-        <p>Set targets for anything you track. Streaks count the days you showed up, and a home-screen widget keeps today's progress one glance away.</p>
+        <p>Targets for anything you track. Streaks count the days you showed up, pauses don't break them, and a home-screen widget keeps today one glance away.</p>
       </div>
       <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--phone)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--phone)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg>
         <h3>Locked down</h3>
-        <p>Face ID keeps the app shut when your phone isn't. Export everything as a file you keep, or erase it all and leave nothing behind.</p>
+        <p>Face ID keeps the app shut when your phone isn't, and a privacy shield hides it in the app switcher. Export everything as one file, or erase it all and leave nothing behind.</p>
       </div>
     </div>
   </div>
@@ -264,15 +393,16 @@
     <div class="privacy">
       <h2 style="margin-bottom:.5rem">Your data never leaves your phone</h2>
       <p class="sub" style="margin-bottom:0">
-        Not as a promise about how we handle your data — as a fact about where it is.
+        Not as a promise about how your data is handled — as a fact about where it is.
         Bodera has no backend to send it to.
       </p>
       <ul>
         <li><strong>No servers.</strong> There is no Bodera cloud. We could not read your health data if we wanted to, or produce it if we were asked.</li>
         <li><strong>No accounts.</strong> No sign-up, no email, no password. Open the app and use it.</li>
         <li><strong>No analytics, ever.</strong> No telemetry, no crash reporting, no advertising SDKs, no third-party code watching what you do.</li>
-        <li><strong>Three connections, all listed.</strong> Nutrition lookups and Oura sync. The permitted addresses are fixed in code and tested — anything else fails before it's sent.</li>
-        <li><strong>Yours to take or destroy.</strong> Export the whole thing to a file, or erase every trace from the device. Neither needs our permission.</li>
+        <li><strong>Three connections, all listed.</strong> Two nutrition databases and Oura. The permitted addresses are fixed in code and covered by a test — anything else fails before it is sent.</li>
+        <li><strong>Health data is never in any of them.</strong> Nutrition lookups carry a search term or a barcode. Oura sync carries your token, and traffic goes one way: in.</li>
+        <li><strong>Yours to take or destroy.</strong> Export the whole thing to a file, or erase every trace from the device. Neither needs anyone's permission.</li>
       </ul>
       <p style="margin-top:1.75rem"><a href="./privacy.html">Read the full privacy policy →</a></p>
     </div>
