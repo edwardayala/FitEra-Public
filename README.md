@@ -1,6 +1,6 @@
-# FitEra — Public
+# Bodera — Public
 
-Public-facing pages for the **FitEra** iOS app. This repository contains no application source
+Public-facing pages for the **Bodera** iOS app. This repository contains no application source
 code; it exists so the privacy policy and terms of service have stable, publicly reachable URLs.
 
 Those URLs are required by the Apple App Store and by third-party API providers (Oura's developer
@@ -10,9 +10,9 @@ portal requires both before it will approve an application for more than 10 user
 
 | Page | URL |
 |------|-----|
-| Home | `https://edwardayala.github.io/FitEra-Public/` |
-| Privacy Policy | `https://edwardayala.github.io/FitEra-Public/privacy.html` |
-| Terms of Service | `https://edwardayala.github.io/FitEra-Public/terms.html` |
+| Home | `https://edwardayala.github.io/Bodera-Public/` |
+| Privacy Policy | `https://edwardayala.github.io/Bodera-Public/privacy.html` |
+| Terms of Service | `https://edwardayala.github.io/Bodera-Public/terms.html` |
 
 Served by GitHub Pages from the `main` branch. Plain HTML — no build step, no dependencies.
 
